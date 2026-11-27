@@ -1,6 +1,7 @@
 package com.earth2me.essentials;
 
 import net.ess3.api.IEssentials;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
 
@@ -18,7 +19,7 @@ public class Backup implements Runnable {
     private transient final IEssentials ess;
     private final AtomicBoolean pendingShutdown = new AtomicBoolean(false);
     private transient boolean running = false;
-    private transient int taskId = -1;
+    private transient ScheduledTask taskId;
     private transient boolean active = false;
     private transient CompletableFuture<Object> taskLock = null;
 
@@ -36,10 +37,10 @@ public class Backup implements Runnable {
 
     public synchronized void stopTask() {
         running = false;
-        if (taskId != -1) {
-            server.getScheduler().cancelTask(taskId);
+        if (taskId != null) {
+            ess.cancelTask(taskId);
         }
-        taskId = -1;
+        taskId = null;
     }
 
     private synchronized void startTask() {

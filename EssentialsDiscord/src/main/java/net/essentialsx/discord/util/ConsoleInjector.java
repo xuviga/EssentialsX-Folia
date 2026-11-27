@@ -1,6 +1,8 @@
 package net.essentialsx.discord.util;
 
 import com.earth2me.essentials.utils.FormatUtil;
+import com.earth2me.essentials.utils.SchedulerUtil;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import com.google.common.base.Splitter;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.utils.TimeFormat;
@@ -29,14 +31,14 @@ public class ConsoleInjector extends AbstractAppender {
 
     private final JDADiscordService jda;
     private final BlockingQueue<String> messageQueue = new ArrayBlockingQueue<>(QUEUE_CAPACITY);
-    private final int taskId;
+    private final ScheduledTask taskId;
     private boolean removed = false;
 
     public ConsoleInjector(JDADiscordService jda) {
         super("EssentialsX-ConsoleInjector", null, null, false);
         this.jda = jda;
         ((Logger) LogManager.getRootLogger()).addAppender(this);
-        taskId = Bukkit.getScheduler().runTaskTimerAsynchronously(jda.getPlugin(), () -> {
+        taskId = SchedulerUtil.runAsyncTimer(jda.getPlugin(), () -> {
             final StringBuilder buffer = new StringBuilder();
             String curLine;
             while ((curLine = messageQueue.peek()) != null) {
@@ -50,7 +52,7 @@ public class ConsoleInjector extends AbstractAppender {
             if (buffer.length() != 0) {
                 sendMessage(buffer.toString());
             }
-        }, 20, 20 * QUEUE_PROCESS_PERIOD_SECONDS).getTaskId();
+        }, 20, 20 * QUEUE_PROCESS_PERIOD_SECONDS);
     }
 
     private void sendMessage(String content) {
@@ -108,7 +110,7 @@ public class ConsoleInjector extends AbstractAppender {
 
     public void remove() {
         ((Logger) LogManager.getRootLogger()).removeAppender(this);
-        Bukkit.getScheduler().cancelTask(taskId);
+        SchedulerUtil.cancel(taskId);
         messageQueue.clear();
         if (jda.getConsoleWebhook() != null && !jda.getConsoleWebhook().isShutdown()) {
             jda.getConsoleWebhook().close();

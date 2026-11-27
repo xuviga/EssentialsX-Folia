@@ -19,8 +19,9 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitScheduler;
-import org.bukkit.scheduler.BukkitTask;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 
 import java.util.Collection;
 import java.util.List;
@@ -80,8 +81,6 @@ public interface IEssentials extends Plugin {
 
     ISettings getSettings();
 
-    BukkitScheduler getScheduler();
-
     List<Player> getJailedPlayers();
 
     IJails getJails();
@@ -98,17 +97,37 @@ public interface IEssentials extends Plugin {
 
     UpdateChecker getUpdateChecker();
 
-    BukkitTask runTaskAsynchronously(Runnable run);
+    ScheduledTask runTaskAsynchronously(Runnable run);
 
-    BukkitTask runTaskLaterAsynchronously(Runnable run, long delay);
+    ScheduledTask runTaskLaterAsynchronously(Runnable run, long delay);
 
-    BukkitTask runTaskTimerAsynchronously(Runnable run, long delay, long period);
+    ScheduledTask runTaskTimerAsynchronously(Runnable run, long delay, long period);
 
-    int scheduleSyncDelayedTask(Runnable run);
+    ScheduledTask scheduleSyncDelayedTask(Runnable run);
 
-    int scheduleSyncDelayedTask(Runnable run, long delay);
+    ScheduledTask scheduleSyncDelayedTask(Runnable run, long delay);
 
-    int scheduleSyncRepeatingTask(Runnable run, long delay, long period);
+    ScheduledTask scheduleSyncRepeatingTask(Runnable run, long delay, long period);
+
+    void executeGlobal(Runnable run);
+
+    ScheduledTask scheduleGlobal(Runnable run, long delay);
+
+    ScheduledTask scheduleGlobalTimer(Runnable run, long delay, long period);
+
+    void executeFor(Entity entity, Runnable run);
+
+    ScheduledTask scheduleFor(Entity entity, Runnable run, long delay);
+
+    ScheduledTask scheduleFor(Entity entity, Runnable run);
+
+    ScheduledTask scheduleForTimer(Entity entity, Runnable run, long delay, long period);
+
+    void executeAt(Location location, Runnable run);
+
+    ScheduledTask scheduleAt(Location location, Runnable run, long delay);
+
+    void cancelTask(ScheduledTask task);
 
     PermissionsHandler getPermissionsHandler();
 

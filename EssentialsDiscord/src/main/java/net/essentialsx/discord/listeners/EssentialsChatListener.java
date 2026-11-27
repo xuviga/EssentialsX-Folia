@@ -4,6 +4,7 @@ import net.essentialsx.api.v2.events.chat.ChatEvent;
 import net.essentialsx.api.v2.events.chat.GlobalChatEvent;
 import net.essentialsx.api.v2.events.chat.LocalChatEvent;
 import net.essentialsx.api.v2.events.discord.DiscordChatMessageEvent;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.JDADiscordService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -31,7 +32,7 @@ public class EssentialsChatListener implements Listener {
     private void processChatEvent(ChatEvent event) {
         final Player player = event.getPlayer();
 
-        Bukkit.getScheduler().runTask(jda.getPlugin(), () -> {
+        SchedulerUtil.executeGlobal(jda.getPlugin(), () -> {
             final DiscordChatMessageEvent chatEvent = new DiscordChatMessageEvent(event.getPlayer(), event.getMessage(), event.getChatType());
             Bukkit.getPluginManager().callEvent(chatEvent);
 

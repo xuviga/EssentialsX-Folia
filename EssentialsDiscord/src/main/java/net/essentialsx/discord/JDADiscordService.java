@@ -35,21 +35,37 @@ import net.essentialsx.api.v2.services.discord.InteractionMember;
 import net.essentialsx.api.v2.services.discord.InteractionRole;
 import net.essentialsx.api.v2.services.discord.MessageType;
 import net.essentialsx.api.v2.services.discord.Unsafe;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.InteractionControllerImpl;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.InteractionMemberImpl;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.InteractionRoleImpl;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.commands.ExecuteCommand;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.commands.ListCommand;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.commands.MessageCommand;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.listeners.BukkitChatListener;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.listeners.BukkitListener;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.listeners.DiscordCommandDispatcher;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.listeners.DiscordListener;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.listeners.EssentialsChatListener;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.listeners.PaperChatListener;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.ConsoleInjector;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.DiscordUtil;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.MessageUtil;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.WebhookDispatcher;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -292,7 +308,7 @@ public class JDADiscordService implements DiscordService, IEssentialsModule {
         if (Bukkit.getServer().isPrimaryThread()) {
             Bukkit.getPluginManager().callEvent(event);
         } else {
-            Bukkit.getScheduler().runTask(plugin, () -> Bukkit.getPluginManager().callEvent(event));
+            SchedulerUtil.executeGlobal(plugin, () -> Bukkit.getPluginManager().callEvent(event));
         }
     }
 

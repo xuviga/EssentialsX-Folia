@@ -3,6 +3,7 @@ package com.earth2me.essentials.metrics;
 import com.earth2me.essentials.Essentials;
 import com.earth2me.essentials.economy.EconomyLayer;
 import com.earth2me.essentials.economy.EconomyLayers;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.AdvancedBarChart;
 import org.bstats.charts.CustomChart;
@@ -25,6 +26,11 @@ public class MetricsWrapper {
     public MetricsWrapper(final JavaPlugin plugin, final int pluginId, final boolean includeCommands) {
         this.plugin = plugin;
         this.ess = (Essentials) Bukkit.getPluginManager().getPlugin("Essentials");
+        if (SchedulerUtil.isFolia()) {
+            plugin.getLogger().info("bStats metrics are disabled on Folia.");
+            this.metrics = null;
+            return;
+        }
         this.metrics = new Metrics(plugin, pluginId);
 
         plugin.getLogger().info("Starting Metrics. Opt-out using the global bStats config.");
@@ -44,7 +50,9 @@ public class MetricsWrapper {
     }
 
     public void addCustomChart(final CustomChart chart) {
-        metrics.addCustomChart(chart);
+        if (metrics != null) {
+            metrics.addCustomChart(chart);
+        }
     }
 
     private void addPermsChart() {

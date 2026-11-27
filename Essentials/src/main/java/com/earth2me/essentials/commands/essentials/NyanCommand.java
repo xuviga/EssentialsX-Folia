@@ -6,7 +6,8 @@ import com.earth2me.essentials.utils.RegistryUtil;
 import com.google.common.collect.ImmutableMap;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import net.ess3.api.IEssentials;
 
 import java.util.Collection;
 import java.util.Map;
@@ -29,10 +30,10 @@ public class NyanCommand extends EssentialsTreeNode {
         }
 
         currentTune = new TuneRunnable(NYAN_TUNE, NOTE_HARP, ess::getOnlinePlayers);
-        currentTune.runTaskTimer(ess, 20, 2);
+        currentTune.start(ess);
     }
 
-    private static class TuneRunnable extends BukkitRunnable {
+    private static class TuneRunnable implements Runnable {
         private static final Map<String, Float> noteMap = ImmutableMap.<String, Float>builder()
                 .put("1F#", 0.5f)
                 .put("1G", 0.53f)
@@ -64,11 +65,25 @@ public class NyanCommand extends EssentialsTreeNode {
         private final Sound sound;
         private final Supplier<Collection<Player>> players;
         private int i = 0;
+        private IEssentials plugin;
+        private ScheduledTask task;
 
         TuneRunnable(final String tuneStr, final Sound sound, final Supplier<Collection<Player>> players) {
             this.tune = tuneStr.split(",");
             this.sound = sound;
             this.players = players;
+        }
+
+        void start(final IEssentials ess) {
+            this.plugin = ess;
+            this.task = ess.scheduleGlobalTimer(this, 20, 2);
+        }
+
+        void cancel() {
+            if (task != null) {
+                task.cancel();
+                task = null;
+            }
         }
 
         @Override
@@ -82,8 +97,9 @@ public class NyanCommand extends EssentialsTreeNode {
                 return;
             }
 
+            final float pitch = noteMap.get(note);
             for (final Player onlinePlayer : players.get()) {
-                onlinePlayer.playSound(onlinePlayer.getLocation(), sound, 1, noteMap.get(note));
+                plugin.executeFor(onlinePlayer, () -> onlinePlayer.playSound(onlinePlayer.getLocation(), sound, 1, pitch));
             }
         }
     }

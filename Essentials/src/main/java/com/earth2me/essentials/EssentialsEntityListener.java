@@ -110,7 +110,7 @@ public class EssentialsEntityListener implements Listener {
                         }
                     }
 
-                    ess.scheduleSyncDelayedTask(new PowerToolInteractTask());
+                    ess.scheduleFor(attacker.getBase(), new PowerToolInteractTask(), 1);
 
                     event.setCancelled(true);
                     return;

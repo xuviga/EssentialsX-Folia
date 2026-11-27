@@ -133,6 +133,10 @@ public final class VersionUtil {
     }
 
     public static SupportStatus getServerSupportStatus() {
+        // EssentialsX Folia port: Folia is a supported platform in this fork.
+        if (SchedulerUtil.isFolia()) {
+            return supportStatus = SupportStatus.FULL;
+        }
         if (supportStatus == null) {
             for (Map.Entry<String, SupportStatus> entry : unsupportedServerClasses.entrySet()) {
 

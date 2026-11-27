@@ -3,8 +3,11 @@ package net.essentialsx.discord.listeners;
 import net.dv8tion.jda.api.entities.channel.ChannelType;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.JDADiscordService;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.DiscordCommandSender;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.DiscordUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandException;
@@ -30,7 +33,7 @@ public class DiscordCommandDispatcher extends ListenerAdapter {
             }
 
             final String command = event.getMessage().getContentRaw();
-            Bukkit.getScheduler().runTask(jda.getPlugin(), () -> {
+            SchedulerUtil.executeGlobal(jda.getPlugin(), () -> {
                 try {
                     Bukkit.dispatchCommand(new DiscordCommandSender(jda, Bukkit.getConsoleSender(), message ->
                             event.getMessage().reply(message).queue()).getSender(), command);

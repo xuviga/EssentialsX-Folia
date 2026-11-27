@@ -15,7 +15,9 @@ import net.dv8tion.jda.api.entities.Webhook;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.essentialsx.api.v2.events.discord.DiscordMessageEvent;
 import net.essentialsx.api.v2.services.discord.MessageType;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.EssentialsDiscord;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.JDADiscordService;
 import okhttp3.OkHttpClient;
 import org.bukkit.Bukkit;
@@ -248,7 +250,7 @@ public final class DiscordUtil {
         if (Bukkit.getServer().isPrimaryThread()) {
             Bukkit.getPluginManager().callEvent(event);
         } else {
-            Bukkit.getScheduler().runTask(jda.getPlugin(), () -> Bukkit.getPluginManager().callEvent(event));
+            SchedulerUtil.executeGlobal(jda.getPlugin(), () -> Bukkit.getPluginManager().callEvent(event));
         }
     }
 }

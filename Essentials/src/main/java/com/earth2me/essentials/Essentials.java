@@ -46,6 +46,7 @@ import com.earth2me.essentials.textreader.SimpleTextInput;
 import com.earth2me.essentials.updatecheck.UpdateChecker;
 import com.earth2me.essentials.userstorage.ModernUserMap;
 import com.earth2me.essentials.utils.FormatUtil;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import com.earth2me.essentials.utils.VersionUtil;
 import io.papermc.lib.PaperLib;
 import net.ess3.api.Economy;
@@ -129,8 +130,9 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitScheduler;
-import org.bukkit.scheduler.BukkitTask;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -900,10 +902,6 @@ public class Essentials extends JavaPlugin implements net.ess3.api.IEssentials {
         }
     }
 
-    @Override
-    public BukkitScheduler getScheduler() {
-        return this.getServer().getScheduler();
-    }
 
     @Override
     public List<Player> getJailedPlayers() {
@@ -1233,33 +1231,83 @@ public class Essentials extends JavaPlugin implements net.ess3.api.IEssentials {
     }
 
     @Override
-    public BukkitTask runTaskAsynchronously(final Runnable run) {
-        return this.getScheduler().runTaskAsynchronously(this, run);
+    public ScheduledTask runTaskAsynchronously(final Runnable run) {
+        return SchedulerUtil.runAsync(this, run);
     }
 
     @Override
-    public BukkitTask runTaskLaterAsynchronously(final Runnable run, final long delay) {
-        return this.getScheduler().runTaskLaterAsynchronously(this, run, delay);
+    public ScheduledTask runTaskLaterAsynchronously(final Runnable run, final long delay) {
+        return SchedulerUtil.runAsyncLater(this, run, delay);
     }
 
     @Override
-    public BukkitTask runTaskTimerAsynchronously(final Runnable run, final long delay, final long period) {
-        return this.getScheduler().runTaskTimerAsynchronously(this, run, delay, period);
+    public ScheduledTask runTaskTimerAsynchronously(final Runnable run, final long delay, final long period) {
+        return SchedulerUtil.runAsyncTimer(this, run, delay, period);
     }
 
     @Override
-    public int scheduleSyncDelayedTask(final Runnable run) {
-        return this.getScheduler().scheduleSyncDelayedTask(this, run);
+    public ScheduledTask scheduleSyncDelayedTask(final Runnable run) {
+        return SchedulerUtil.runGlobal(this, run);
     }
 
     @Override
-    public int scheduleSyncDelayedTask(final Runnable run, final long delay) {
-        return this.getScheduler().scheduleSyncDelayedTask(this, run, delay);
+    public ScheduledTask scheduleSyncDelayedTask(final Runnable run, final long delay) {
+        return SchedulerUtil.runGlobalLater(this, run, delay);
     }
 
     @Override
-    public int scheduleSyncRepeatingTask(final Runnable run, final long delay, final long period) {
-        return this.getScheduler().scheduleSyncRepeatingTask(this, run, delay, period);
+    public ScheduledTask scheduleSyncRepeatingTask(final Runnable run, final long delay, final long period) {
+        return SchedulerUtil.runGlobalTimer(this, run, delay, period);
+    }
+
+    @Override
+    public void executeGlobal(final Runnable run) {
+        SchedulerUtil.executeGlobal(this, run);
+    }
+
+    @Override
+    public ScheduledTask scheduleGlobal(final Runnable run, final long delay) {
+        return SchedulerUtil.runGlobalLater(this, run, delay);
+    }
+
+    @Override
+    public ScheduledTask scheduleGlobalTimer(final Runnable run, final long delay, final long period) {
+        return SchedulerUtil.runGlobalTimer(this, run, delay, period);
+    }
+
+    @Override
+    public void executeFor(final Entity entity, final Runnable run) {
+        SchedulerUtil.executeFor(this, entity, run);
+    }
+
+    @Override
+    public ScheduledTask scheduleFor(final Entity entity, final Runnable run, final long delay) {
+        return SchedulerUtil.runForLater(this, entity, run, delay);
+    }
+
+    @Override
+    public ScheduledTask scheduleFor(final Entity entity, final Runnable run) {
+        return SchedulerUtil.runForLater(this, entity, run, 1);
+    }
+
+    @Override
+    public ScheduledTask scheduleForTimer(final Entity entity, final Runnable run, final long delay, final long period) {
+        return SchedulerUtil.runForTimer(this, entity, run, delay, period);
+    }
+
+    @Override
+    public void executeAt(final Location location, final Runnable run) {
+        SchedulerUtil.executeAt(this, location, run);
+    }
+
+    @Override
+    public ScheduledTask scheduleAt(final Location location, final Runnable run, final long delay) {
+        return SchedulerUtil.runAtLater(this, location, run, delay);
+    }
+
+    @Override
+    public void cancelTask(final ScheduledTask task) {
+        SchedulerUtil.cancel(task);
     }
 
     @Override

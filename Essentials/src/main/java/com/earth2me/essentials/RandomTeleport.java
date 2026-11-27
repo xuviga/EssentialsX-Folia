@@ -156,7 +156,7 @@ public class RandomTeleport implements IConf {
 
     // Prompts caching random valid locations, up to a maximum number of attempts.
     public void cacheRandomLocations(final String name) {
-        ess.getServer().getScheduler().scheduleSyncDelayedTask(ess, () -> {
+        ess.runTaskAsynchronously(() -> {
             for (int i = 0; i < this.getFindAttempts(); ++i) {
                 calculateRandomLocation(getCenter(name), getMinRange(name), getMaxRange(name)).thenAccept(location -> {
                     if (isValidRandomLocation(location)) {
@@ -214,14 +214,19 @@ public class RandomTeleport implements IConf {
             360 * RANDOM.nextFloat() - 180,
             0
         );
-        PaperLib.getChunkAtAsync(location).thenAccept(chunk -> {
+        // Folia: async chunk retrieval is only allowed on the global region thread.
+        ess.executeGlobal(() -> PaperLib.getChunkAtAsync(location).thenAccept(chunk -> ess.executeAt(location, () -> {
             if (World.Environment.NETHER.equals(center.getWorld().getEnvironment())) {
                 location.setY(getNetherYAt(location));
             } else {
                 location.setY(center.getWorld().getHighestBlockYAt(location) + HIGHEST_BLOCK_Y_OFFSET);
             }
-            future.complete(location);
-        });
+            if (isExcludedBiome(location)) {
+                future.complete(null);
+            } else {
+                future.complete(location);
+            }
+        })));
         return future;
     }
 
@@ -240,7 +245,7 @@ public class RandomTeleport implements IConf {
     }
 
     private boolean isValidRandomLocation(final Location location) {
-        return location.getBlockY() > worldInfoProvider.getMinHeight(location.getWorld()) && !isExcludedBiome(location);
+        return location != null && location.getBlockY() > worldInfoProvider.getMinHeight(location.getWorld());
     }
 
     // Exclude biome if enum or namespaced key matches

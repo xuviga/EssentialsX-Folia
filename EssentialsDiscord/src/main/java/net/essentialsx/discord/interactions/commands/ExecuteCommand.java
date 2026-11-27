@@ -3,9 +3,13 @@ package net.essentialsx.discord.interactions.commands;
 import net.essentialsx.api.v2.services.discord.InteractionCommandArgument;
 import net.essentialsx.api.v2.services.discord.InteractionCommandArgumentType;
 import net.essentialsx.api.v2.services.discord.InteractionEvent;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.JDADiscordService;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.interactions.InteractionCommandImpl;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.DiscordCommandSender;
+import com.earth2me.essentials.utils.SchedulerUtil;
 import net.essentialsx.discord.util.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandException;
@@ -22,7 +26,7 @@ public class ExecuteCommand extends InteractionCommandImpl {
     public void onCommand(final InteractionEvent event) {
         final String command = event.getStringArgument("command");
         event.replyTl("discordCommandExecuteReply", command);
-        Bukkit.getScheduler().runTask(jda.getPlugin(), () -> {
+        SchedulerUtil.executeGlobal(jda.getPlugin(), () -> {
             try {
                 Bukkit.dispatchCommand(new DiscordCommandSender(jda, Bukkit.getConsoleSender(), message -> event.reply(MessageUtil.sanitizeDiscordMarkdown(message))).getSender(), command);
             } catch (CommandException e) {

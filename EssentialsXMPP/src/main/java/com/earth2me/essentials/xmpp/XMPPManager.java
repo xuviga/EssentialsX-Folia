@@ -1,5 +1,7 @@
 package com.earth2me.essentials.xmpp;
 
+import com.earth2me.essentials.utils.SchedulerUtil;
+
 import com.earth2me.essentials.Console;
 import com.earth2me.essentials.IConf;
 import com.earth2me.essentials.config.EssentialsConfiguration;
@@ -328,7 +330,7 @@ public class XMPPManager extends Handler implements MessageListener, ChatManager
 
     private void sendCommand(final Chat chat, final String message) {
         if (config.getList("op-users", String.class).contains(StringUtils.parseBareAddress(chat.getParticipant()))) {
-            parent.getServer().getScheduler().runTask(parent, () -> {
+            SchedulerUtil.executeGlobal(parent, () -> {
                 try {
                     parent.getServer().dispatchCommand(Console.getInstance().getCommandSender(), message.substring(1));
                 } catch (final Exception ex) {

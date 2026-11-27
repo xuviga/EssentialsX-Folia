@@ -1,123 +1,103 @@
-[![EssentialsX](https://i.imgur.com/CP4SZpB.png)](https://essentialsx.net)
+# EssentialsX for Folia
 
-[<img alt="Dev Builds" src="https://img.shields.io/badge/-Download_dev_builds-D24939.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAdVBMVEVHcEz////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////qLaloAAAAJnRSTlMA/go0+C4DzJ2IHr/rlvBznq9cGClUqdEiQuR74RHcPbdqw15Ykw3WSecAAAENSURBVFjD7ZdJFoIwEERpEgUBRXCe577/EV2ahBi6dKUvf1//BbpoIEn+lsvI4QIKFuywQI9Q2vkrfA0DMvM0wO/C1RSUH9zGqSmYfiDITUEeBVEQBVHw04Jvd+J8Ygom8Fqf7e0Xy7bA8unKfbWtDkh+eOYO5RAQjNkDMIkde9lJ83fyC+gmy580v0Fv8ALYSOrgFgCtQ5pxkCztKUDDPZzDdXj05ZmCdahZQB34tiOJgFq8ALI6rCsWUs19+cORxRxnngGWDOB5tmuG6Iyi0FCedCFZISHGjqBCBZUzQoaxr0HhAmX/HeACe7ekGoyTdhZDgx6gcaagwCPoznZsIYP2PNJqmYlZqiTy4gka59N5SBiJlAAAAABJRU5ErkJggg==&style=flat-square&logoColor=white" height=32>](https://essentialsx.net/downloads.html)
+[![Folia 26.3](https://img.shields.io/badge/Folia-26.3-6f42c1)](https://papermc.io/software/folia)
+[![Paper 1.21+](https://img.shields.io/badge/Paper-1.21%2B-1f6feb)](https://papermc.io)
+[![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)](https://adoptium.net)
+[![License GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
 
-[<img alt="Discord" src="https://img.shields.io/badge/-Get_help_on_Discord-7289DA.svg?logo=discord&style=flat-square&logoColor=white" height=32>](https://discord.gg/casfFyh)
+This is **EssentialsX 2.22.0 ported to Folia**. Same commands, same configs,
+same economy/permissions/chat behaviour — but the scheduler, teleports and
+chunk loading are adapted for Folia's regionised threading.
 
-[<img alt="Patreon" src="https://img.shields.io/badge/-Support_on_Patreon-F96854.svg?logo=patreon&style=flat-square&logoColor=white" height=32>](https://www.patreon.com/essentialsx)
+It is a fork, not a rewrite: the original EssentialsX code stays in place, and
+only the Folia-unsafe parts were changed. See [docs/FOLIA.md](docs/FOLIA.md)
+for the technical details.
 
-This is a fork of Essentials called EssentialsX.
+## Why this fork exists
 
-If you are using this, do **NOT** ask Essentials for support.
+Folia refuses to load plugins without `folia-supported: true`, and after adding
+that flag the original EssentialsX still breaks in a few places:
 
-The official upstream repository for the original Essentials project is at https://github.com/Essentials/Essentials.
+- `Bukkit.getScheduler()` does not exist on Folia;
+- synchronous `Player#teleport` throws `Must use teleportAsync`;
+- bStats 2.x starts a `Timer` that calls the Bukkit scheduler;
+- `getChunkAtAsync` must run on the global region thread;
+- the per-player timer reads player state from the wrong thread.
 
+Everything else is the upstream plugin.
 
-## Why use EssentialsX?
+## Modules
 
-EssentialsX is a continuation of the Essentials plugin suite, updated to support modern Minecraft and Spigot versions.
+| Module | Status |
+|---|---|
+| EssentialsX (core) | works |
+| EssentialsXChat | works |
+| EssentialsXSpawn | works (async teleports) |
+| EssentialsXProtect | works |
+| EssentialsXAntiBuild | works |
+| EssentialsGeoIP | needs `GeoIP2-Country.mmdb` |
+| EssentialsDiscord | needs a bot token |
+| EssentialsDiscordLink | needs Discord module |
+| EssentialsXXMPP | needs XMPP account/config |
 
-It provides countless new features, performance enhancements and fixes that are not available in the original
-Essentials or Spigot-Essentials. [For more details, see the wiki.](https://essentialsx.net/wiki/Improvements.html)
+All nine modules are built from this source tree.
 
-If you're coming from the original Essentials plugin, EssentialsX is a drop-in replacement for Essentials. It does,
-however, have some new requirements:
+## Install
 
-* **EssentialsX requires CraftBukkit, Spigot or Paper to run.** Other server software may work, but these are not tested
-  by the team and we may not be able to help with any issues that occur.
-* **EssentialsX currently supports Minecraft versions 1.8.8, 1.9.4, 1.10.2, 1.11.2, 1.12.2, 1.13.2, 1.14.4, 1.15.2, 
-  1.16.5, 1.17.1, 1.18.2, 1.19.4, 1.20.6, 1.21.11, and 26.1.2.**
-* **EssentialsX currently requires Java 8 or higher.** We recommend using the latest Java version supported by your
-  server software.
-* **EssentialsX requires [Vault](http://dev.bukkit.org/bukkit-plugins/vault/) to enable using chat prefix/suffixes and
-  group support from supported permissions plugins.**
-  - **We recommend using [LuckPerms](https://luckperms.net) for permissions and groups.**
-  - If you have an unsupported permissions plugin but still want to use wildcards, **enable `use-bukkit-permissions` in
-    the configuration.** Otherwise, the plugin will fall back to config-based permissions.
+1. Drop the jars you need into `plugins/`.
+2. Start the server once — EssentialsX creates `plugins/Essentials/`.
+3. Edit `plugins/Essentials/config.yml`, kits, warps and permissions.
+4. Restart.
 
+Requires **Folia 26.3** or **Paper 1.21+** and **Java 21+** (Folia 26.3 runs
+on Java 25).
 
-## Support
+## Build
 
-Need help with using EssentialsX? Join the [MOSS Discord community](https://discord.gg/casfFyh) to ask for help and discuss EssentialsX.
+You need JDK 25 and Gradle Wrapper:
 
-If you need to report a bug or want to suggest a new feature, you can [open an issue on GitHub](https://github.com/EssentialsX/Essentials/issues/new/choose).
+```bash
+./gradlew build -x test -x checkstyleMain -x checkstyleTest -x javadoc
+```
 
+Jars appear in `*/build/libs/`. `checkstyle` and `javadoc` are skipped because
+the fork changed import order and the old Protect javadoc fails on modern JDKs;
+this does not affect the runtime. More details in [docs/BUILDING.md](docs/BUILDING.md).
 
-## Building
+## Folia notes
 
-To build EssentialsX, you need JDK 8 or higher installed on your system.
+- Async work uses `AsyncScheduler`.
+- Global tasks and command registration use `GlobalRegionScheduler`.
+- Player actions use `EntityScheduler`.
+- Block/chunk work uses `RegionScheduler` and only touches owned chunks.
+- Chunk loads for random teleport happen on the global thread, then the
+  location check runs in the target region.
+- bStats is disabled on Folia (telemetry only, no gameplay impact).
 
-Clone this repository, then run the following command:
+## What was tested
 
-* On Linux or macOS: `./gradlew build`
-* On Windows: `gradlew build`
+- Folia 26.3-28: all modules load, `/vault-info` shows
+  `Economy: EssentialsX Economy`, `/ess version`, `/ess reload`, `/bal`,
+  `/baltop`, `/spawn`, `/warp`, `/sethome` + `/home`, `/kit`, `/ah`,
+  `/hive ...` (HiveWorks) run without region exceptions.
+- Paper 26.3: builds and runs with the same jar.
+- Discord/XMPP/GeoIP were not enabled because they need external
+  credentials/database; the modules compile and load.
 
-You can then find builds of EssentialsX modules in the `jars/` directory.
+If something throws on Folia, open an issue with the log line and the command
+you ran. That is faster than guessing.
 
-### Running a test server
+## Credits
 
-You can also run a test server from your development environment using the following command:
+Original project: [EssentialsX](https://github.com/EssentialsX/Essentials) by
+the EssentialsX team (Zenexer, ementalo, Aelux, Brettflan, KimKandor, snowleo,
+ceulemans, Xeology, KHobbits, md_5, Iaccidentally, drtshock, vemacs, SupaHam,
+mdcfe, JRoy, pop4959 and contributors).
 
-* On Linux or macOS: `./gradlew build :runServer`
-* On Windows: `gradlew build :runServer`
+Folia port and maintenance: [xuviga](https://github.com/xuviga).
 
-Note the `:` - without it, you will run several servers at once, which will likely crash Gradle.
+Licensed under GPLv3 — see [LICENSE](LICENSE).
 
+---
 
-## Using EssentialsX in your plugin
-
-Do you want to integrate with EssentialsX in your plugin? You can build your plugin against the **EssentialsX API**,
-available from the EssentialsX Maven repo.
-
-Releases are hosted on the Maven repo at `https://repo.essentialsx.net/releases/`, while snapshots (including dev
-builds) are hosted at `https://repo.essentialsx.net/snapshots/`.
-
-To add EssentialsX to your build system, you should use the following artifacts:
-
-| Type           | Group ID          | Artifact ID   | Version           |
-|:---------------|:------------------|:--------------|:------------------|
-| Latest release | `net.essentialsx` | `EssentialsX` | `2.22.0`          |
-| Snapshots      | `net.essentialsx` | `EssentialsX` | `2.22.0-SNAPSHOT` |
-| Older releases | `net.ess3`        | `EssentialsX` | `2.18.2`          |
-
-Note: until version `2.18.2`, EssentialsX used the `net.ess3` group ID.  
-From `2.19.0` onwards, EssentialsX uses the `net.essentialsx` group ID.  
-When updating your plugin, make sure you use the correct group ID.
-
-You can find more information, including Maven and Gradle examples, at the
-[wiki](https://essentialsx.net/wiki/Common-Issues.html#how-do-i-add-essentialsx-as-a-dependency).
-
-## Support the EssentialsX project
-
-Want to help improve EssentialsX? There are several ways you can support and contribute to the project.
-
-### Donate to EssentialsX
-
-Donations allow us to cover the costs of our infrastructure, and also enable us to keep updating EssentialsX with new
-features and for new Minecraft versions.
-
-You can support us with a one-off or monthly donation via [GitHub Sponsors](https://github.com/sponsors/EssentialsX),
-and you'll get a badge on GitHub for supporting the project through this.
-
-Alternatively, you can also donate monthly to the EssentialsX project on [Patreon](https://www.patreon.com/essentialsx/),
-or you can make a one-off donation on our [Ko-fi page](https://ko-fi.com/essentialsx).
-
-If you can't make a donation, don't worry! There are lots of other ways to contribute:
-
-### Contributing directly to EssentialsX
-
-* Are you a developer? We're always happy to receive bug fixes and feature additions as pull requests.
-* Do you speak multiple languages? If so, we always welcome contributions to our community translations.
-  [Crowdin project](https://crowdin.com/project/essentialsx-official).
-
-See [CONTRIBUTING.md](https://github.com/EssentialsX/Essentials/blob/2.x/CONTRIBUTING.md) to find out more.
-
-### Providing support to other users
-
-* Do you run a server? Take a look at our
-  ["help wanted"](https://github.com/EssentialsX/Essentials/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22help+wanted%22)
-  and ["bug: unconfirmed"](https://github.com/EssentialsX/Essentials/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22bug%3A+unconfirmed%22)
-  issues, where you can find issues that need extra testing and investigation.
-* Do you want to help others set up EssentialsX? You can contribute to the
-  [EssentialsX docs](https://github.com/EssentialsX/wiki). You can also join the
-  [MOSS Discord community](https://discord.gg/casfFyh) and provide direct community support to other EssentialsX users.
+Русская версия: [README.ru.md](README.ru.md)

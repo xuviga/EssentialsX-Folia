@@ -77,7 +77,7 @@ class EssentialsSpawnPlayerListener implements Listener {
     }
 
     void onPlayerJoin(final PlayerJoinEvent event) {
-        ess.runTaskAsynchronously(() -> delayedJoin(event.getPlayer()));
+        ess.executeFor(event.getPlayer(), () -> delayedJoin(event.getPlayer()));
     }
 
     private void delayedJoin(final Player player) {
@@ -88,7 +88,7 @@ class EssentialsSpawnPlayerListener implements Listener {
                 final User user = ess.getUser(player);
 
                 if (ess.getSettings().isUserInSpawnOnJoinGroup(user) && !user.isAuthorized("essentials.spawn-on-join.exempt")) {
-                    ess.scheduleSyncDelayedTask(() -> {
+                    ess.scheduleFor(user.getBase(), () -> {
                         final Location spawn = spawns.getSpawn(user.getGroup());
                         if (spawn == null) {
                             return;
@@ -111,10 +111,10 @@ class EssentialsSpawnPlayerListener implements Listener {
         final boolean spawnRandomly = tryRandomTeleport(user, ess.getSettings().getRandomSpawnLocation());
 
         if (!spawnRandomly && !"none".equalsIgnoreCase(ess.getSettings().getNewbieSpawn())) {
-            ess.scheduleSyncDelayedTask(new NewPlayerTeleport(user), 1L);
+            ess.scheduleFor(user.getBase(), new NewPlayerTeleport(user), 1L);
         }
 
-        ess.scheduleSyncDelayedTask(() -> {
+        ess.scheduleFor(user.getBase(), () -> {
             if (!user.getBase().isOnline()) {
                 return;
             }
