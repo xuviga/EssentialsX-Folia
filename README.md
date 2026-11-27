@@ -11,6 +11,8 @@ This is **EssentialsX 2.22.0 ported to Folia**. Same commands, same configs,
 same economy/permissions/chat behaviour — but the scheduler, teleports and
 chunk loading are adapted for Folia's regionised threading.
 
+This is an unofficial fork and is not affiliated with or endorsed by the EssentialsX team. For official builds use [EssentialsX](https://github.com/EssentialsX/Essentials).
+
 It is a fork, not a rewrite: the original EssentialsX code stays in place, and
 only the Folia-unsafe parts were changed. See [docs/FOLIA.md](docs/FOLIA.md)
 for the technical details.
