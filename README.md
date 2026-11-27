@@ -6,12 +6,15 @@
 [![Paper 1.21+](https://img.shields.io/badge/Paper-1.21%2B-1f6feb)](https://papermc.io)
 [![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)](https://adoptium.net)
 [![License GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
+[![Hangar](https://img.shields.io/badge/Hangar-EssentialsReborn-6f42c1?logo=papermc)](https://hangar.papermc.io/XuViGaN/EssentialsReborn)
 
 This is **EssentialsX 2.22.0 ported to Folia**. Same commands, same configs,
 same economy/permissions/chat behaviour — but the scheduler, teleports and
 chunk loading are adapted for Folia's regionised threading.
 
 This is an unofficial fork and is not affiliated with or endorsed by the EssentialsX team. For official builds use [EssentialsX](https://github.com/EssentialsX/Essentials).
+
+**Download:** [Hangar — core](https://hangar.papermc.io/XuViGaN/EssentialsReborn) · [Chat](https://hangar.papermc.io/XuViGaN/EssentialsRebornChat) · [Spawn](https://hangar.papermc.io/XuViGaN/EssentialsRebornSpawn) · [Protect](https://hangar.papermc.io/XuViGaN/EssentialsRebornProtect) · [AntiBuild](https://hangar.papermc.io/XuViGaN/EssentialsRebornAntiBuild) · [all 9 jars](https://github.com/xuviga/EssentialsX-Folia/releases/tag/v2.22.0-folia.1)
 
 It is a fork, not a rewrite: the original EssentialsX code stays in place, and
 only the Folia-unsafe parts were changed. See [docs/FOLIA.md](docs/FOLIA.md)

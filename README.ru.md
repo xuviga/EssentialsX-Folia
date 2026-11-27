@@ -6,12 +6,15 @@
 [![Paper 1.21+](https://img.shields.io/badge/Paper-1.21%2B-1f6feb)](https://papermc.io)
 [![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)](https://adoptium.net)
 [![License GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
+[![Hangar](https://img.shields.io/badge/Hangar-EssentialsReborn-6f42c1?logo=papermc)](https://hangar.papermc.io/XuViGaN/EssentialsReborn)
 
 Это **EssentialsX 2.22.0, портированный на Folia**. Те же команды, конфиги,
 экономика, права и чат — но планировщик, телепорты и загрузка чанков
 переделаны под регионную многопоточность Folia.
 
 Это неофициальный форк, не связанный с командой EssentialsX. Официальные сборки — [EssentialsX](https://github.com/EssentialsX/Essentials).
+
+**Скачать:** [Hangar — ядро](https://hangar.papermc.io/XuViGaN/EssentialsReborn) · [Chat](https://hangar.papermc.io/XuViGaN/EssentialsRebornChat) · [Spawn](https://hangar.papermc.io/XuViGaN/EssentialsRebornSpawn) · [Protect](https://hangar.papermc.io/XuViGaN/EssentialsRebornProtect) · [AntiBuild](https://hangar.papermc.io/XuViGaN/EssentialsRebornAntiBuild) · [все 9 jar](https://github.com/xuviga/EssentialsX-Folia/releases/tag/v2.22.0-folia.1)
 
 Это форк, а не переписывание с нуля: код EssentialsX остался на месте,
 изменены только несовместимые с Folia места. Технические детали —
