@@ -1,5 +1,7 @@
 # EssentialsX для Folia
 
+![build](https://github.com/xuviga/EssentialsX-Folia/actions/workflows/build.yml/badge.svg)
+
 [![Folia 26.3](https://img.shields.io/badge/Folia-26.3-6f42c1)](https://papermc.io/software/folia)
 [![Paper 1.21+](https://img.shields.io/badge/Paper-1.21%2B-1f6feb)](https://papermc.io)
 [![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)](https://adoptium.net)
